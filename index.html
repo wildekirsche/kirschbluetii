@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirschblüti</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --pink-bg: #fdf0f5;
+            --pink-mid: #fad8e8;
+            --accent: #e06a99;
+            --accent-hover: #c5507f;
+            --text-dark: #1c1c1c;
+            --text-mid: #555;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--pink-bg);
+            background-image:
+                radial-gradient(ellipse at 20% 30%, #fce3ef 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, #fad5e8 0%, transparent 55%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 32px;
+        }
+
+        @media (max-width: 430px) {
+            body { padding: 20px 16px; }
+            .card { padding: 40px 20px 52px; }
+        }
+
+        .card {
+            background: rgba(255,255,255,0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.92);
+            padding: 44px 36px 56px;
+            max-width: 500px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow:
+                0 4px 24px rgba(224, 106, 153, 0.10),
+                0 16px 60px rgba(0,0,0,0.08);
+        }
+
+        .avatar-wrap {
+            position: relative;
+            margin-bottom: 22px;
+        }
+        .avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 20px rgba(224, 106, 153, 0.22);
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .bio {
+            font-size: 15px;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .social-icon {
+            margin-bottom: 26px;
+        }
+        .social-icon a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .social-icon a:hover { opacity: 1; }
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .verify-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: block;
+            width: 280px;
+            background: linear-gradient(135deg, var(--accent) 0%, #cc5488 100%);
+            color: #fff;
+            padding: 15px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s cubic-bezier(0,0,0.5,1), box-shadow 0.2s;
+            pointer-events: none;
+            opacity: 0.45;
+            box-shadow: 0 4px 18px rgba(224, 106, 153, 0.25);
+            letter-spacing: 0.01em;
+        }
+        .btn.active {
+            pointer-events: auto;
+            opacity: 1;
+        }
+        .btn.active:hover {
+            box-shadow: 0 6px 24px rgba(224, 106, 153, 0.38);
+            transform: translateY(-1px);
+        }
+        .btn:active { transform: scale(0.96); }
+
+        .hidden { display: none !important; }
+
+        .spinner {
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(224, 106, 153, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto 16px;
+            display: none;
+        }
+        .spinner.show { display: block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .error {
+            margin-top: 12px;
+            font-size: 0.84rem;
+            color: #a31c3c;
+            background: rgba(163,28,60,0.07);
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: none;
+        }
+        .error.show { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <div class="avatar-wrap">
+            <img src="profilbild.jpg" alt="Profilbild" class="avatar">
+        </div>
+
+        <h1>Kirschblüti 🌸</h1>
+
+        <p class="bio">Wanna join my adventure?<br>First, verify you're not a bot.</p>
+
+        <div class="social-icon">
+            <a href="https://www.instagram.com/kirschbluetii" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="verify-box">
+            <div class="cf-turnstile"
+                 data-sitekey="0x4AAAAAADiHqSouh952qC2K"
+                 data-callback="onTurnstileSuccess"
+                 data-error-callback="onTurnstileError"
+                 data-expired-callback="onTurnstileExpired">
+            </div>
+        </div>
+
+        <div id="spinner" class="spinner"></div>
+
+        <button id="target-btn" class="btn" disabled aria-disabled="true" aria-label="Weiterleitung nach Verifizierung">
+            Join Now
+        </button>
+
+        <div id="error-msg" class="error" role="alert"></div>
+    </div>
+
+    <script>
+        let verified = false;
+
+        async function onTurnstileSuccess(token) {
+            if (verified) return;
+            showSpinner(true);
+            clearError();
+            try {
+                const res = await fetch('/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token }),
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    verified = true;
+                    activateButton();
+                } else {
+                    showError(data.message || 'Verifizierung fehlgeschlagen. Bitte erneut versuchen.');
+                    resetTurnstile();
+                }
+            } catch (err) {
+                showError('Ein Fehler ist aufgetreten. Bitte erneut versuchen.');
+                resetTurnstile();
+            } finally {
+                showSpinner(false);
+            }
+        }
+
+        function onTurnstileError() {
+            showError('Turnstile-Fehler. Bitte Seite neu laden.');
+        }
+
+        function onTurnstileExpired() {
+            verified = false;
+            deactivateButton();
+            showError('Verifizierung abgelaufen. Bitte erneut bestätigen.');
+            resetTurnstile();
+        }
+
+        function activateButton() {
+            const btn = document.getElementById('target-btn');
+            btn.classList.add('active');
+            btn.disabled = false;
+            btn.setAttribute('aria-disabled', 'false');
+            btn.addEventListener('click', handleGo, { once: true });
+        }
+
+        function deactivateButton() {
+            const btn = document.getElementById('target-btn');
+            btn.classList.remove('active');
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+        }
+
+        function handleGo(e) {
+            e.preventDefault();
+            if (!verified) return;
+            window.location.href = '/api/go';
+        }
+
+        function showSpinner(on) {
+            document.getElementById('spinner').classList.toggle('show', on);
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('error-msg');
+            el.textContent = msg;
+            el.classList.add('show');
+        }
+
+        function clearError() {
+            const el = document.getElementById('error-msg');
+            el.textContent = '';
+            el.classList.remove('show');
+        }
+
+        function resetTurnstile() {
+            if (window.turnstile) window.turnstile.reset();
+        }
+    </script>
+</body>
+</html>
